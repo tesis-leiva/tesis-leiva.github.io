@@ -51,7 +51,7 @@
   .nota, .nota p{text-align:justify}
   .nota h4,.nota h5{text-align:left}
   .nota h4,.nota h5{margin-top:0}
-  .nota p:last-child{margin-bottom:0}
+  .nota p:last-child,.nota ul:last-child{margin-bottom:0}
   .pequeno{font-size:14px;color:var(--acero)}
   hr.separador{border:0;border-top:1px solid var(--linea);max-width:1000px;margin:40px auto 0}
 
@@ -62,6 +62,13 @@
   .dato .t{font-size:13px;text-transform:uppercase;letter-spacing:1px;color:var(--acero);margin:0 0 6px}
   .dato .v{font-size:20px;font-weight:700;color:var(--pizarra);margin:0}
   .dato .s{font-size:12px;color:var(--acero);margin:4px 0 0}
+  .zona{flex:0 0 auto;width:260px;background:#fff;border-top:4px solid var(--acero);padding:20px;text-align:center;display:flex;flex-direction:column;justify-content:center}
+  .zona h5{margin:0 0 6px;text-align:center}
+  .zona .t{font-size:13px;text-transform:uppercase;letter-spacing:1px;color:var(--acero);margin:0 0 10px}
+  .zona .v{font-size:20px;font-weight:700;color:var(--pizarra);margin:0}
+  .zona .s{font-size:12px;color:var(--acero);margin:4px 0 0}
+  .zona hr{border:0;border-top:1px solid var(--linea);width:100%;margin:12px 0}
+  .zona .i{font-size:16px;line-height:1.7;margin:0;text-align:center}
   .franja{font-size:0;margin:10px 0 6px}
   .franja span{display:inline-block;height:12px}
 
@@ -73,6 +80,8 @@
   .tabla-pie{font-size:13px;color:var(--acero);text-align:center;line-height:1.6}
 
   .figura{margin:20px 0}
+  .video{position:relative;width:100%;max-width:860px;aspect-ratio:16/9;margin:20px auto}
+  .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
   .centro{text-align:center}
   footer{background:var(--pizarra);color:#E6E9E7;text-align:center;padding:28px 20px;margin-top:60px;font-size:15px}
 
@@ -96,6 +105,7 @@
       <a href="#metodologia">Metodología</a>
       <a href="#desarrollo">Desarrollo</a>
       <a href="#productos">Productos</a>
+      <a href="#diagnostico">Diagnóstico</a>
     </nav>
   </div>
 </header>
@@ -128,7 +138,7 @@
   </div>
 
   <h3>Objetivo general</h3>
-  <p class="grande">Desarrollar una caracterización topográfica de la Quebrada de Leiva mediante técnicas integrales de Geomensura y Geomática, complementada con una simulación digital de la escorrentía, para identificar sectores críticos y formular una propuesta de obra de defensa fluvial que apoye la planificación y gestión preventiva de la comuna de Vicuña.</p>
+  <p class="grande">Desarrollar una caracterización topográfica de la Quebrada de Leiva mediante técnicas integrales de Geomensura y Geomática, complementada con una simulación digital de escorrentía superficial ante un escenario de precipitación intensa, para identificar sectores críticos y modelar tridimensionalmente la reconstrucción del muro de gaviones existente, contribuyendo a la planificación y gestión preventiva de la comuna de Vicuña.</p>
 
   <h3>¿Qué hicimos?</h3>
   <ul>
@@ -137,7 +147,7 @@
     <li>Perfiles longitudinales, secciones transversales y catastro del muro de gaviones.</li>
     <li>Análisis multitemporal del cauce con imágenes satelitales e índices espectrales.</li>
     <li>Simulación de escorrentía para identificar sectores críticos de desborde.</li>
-    <li>Diagnóstico integrado, planos, informe técnico y diseño conceptual del muro de gaviones.</li>
+    <li>Diagnóstico integrado, planos, informe técnico y modelo tridimensional de la reconstrucción del muro de gaviones.</li>
   </ul>
 </section>
 
@@ -172,9 +182,9 @@
 
 <!-- 04 DESARROLLO -->
 <section class="seccion" id="desarrollo">
-  <p class="etiqueta">04 · Desarrollo</p>
-  <h2>Desarrollo por técnica</h2>
-  <p class="grande">Se presenta el trabajo de terreno y el procesamiento de cada técnica, siguiendo el orden en que se generaron los datos: desde el control geodésico que dio soporte al levantamiento hasta los modelos que permitieron analizar la Quebrada de Leiva.</p>
+  <p class="etiqueta">04 · Resultados</p>
+  <h2>Procesamiento y resultados obtenidos</h2>
+  <p class="grande">Los resultados se presentan según la técnica aplicada, siguiendo el orden en que se procesaron los datos: desde el control geodésico que dio soporte al levantamiento hasta los análisis que permitieron identificar sectores críticos en la Quebrada de Leiva.</p>
 
   <!-- 4.1 -->
   <h3>4.1 Control geodésico</h3>
@@ -264,6 +274,21 @@
     <div class="dato" style="width:200px"><p class="t">Curvas de nivel</p><p class="v">Cada 0,3 m</p></div>
   </div>
   <div class="figura"><img src="img/MDT_rotado.jpg" alt="Modelo digital de terreno de la Quebrada de Leiva" loading="lazy"></div>
+
+  <h4>Control altimétrico del MDT</h4>
+  <p>Para evaluar la representación altimétrica del modelo, se compararon las cotas medidas con GNSS en los puntos de control con las cotas interpoladas del MDT en las mismas posiciones. La mayoría de los puntos presenta diferencias de 1 a 2 cm, valores que no se consideran significativos para la representación del terreno. La mayor diferencia se registra en el GCP_06, ubicado en el extremo sur del área levantada, fuera del sector de interés del proyecto.</p>
+  <table style="max-width:760px">
+    <thead><tr><th>Punto</th><th>Altura GNSS (m)</th><th>Altura MDT (m)</th><th>Diferencia (m)</th></tr></thead>
+    <tbody>
+      <tr><td>GCP_01</td><td>711,869</td><td>711,858</td><td>0,011</td></tr>
+      <tr><td>GCP_02</td><td>699,419</td><td>699,411</td><td>0,008</td></tr>
+      <tr><td>GCP_03</td><td>680,261</td><td>680,271</td><td>−0,010</td></tr>
+      <tr><td>GCP_04</td><td>654,426</td><td>654,405</td><td>0,021</td></tr>
+      <tr><td>GCP_05</td><td>645,831</td><td>645,832</td><td>−0,001</td></tr>
+      <tr><td>GCP_06</td><td>631,204</td><td>631,156</td><td>0,048</td></tr>
+      <tr style="font-weight:700"><td>Media</td><td></td><td></td><td>0,013</td></tr>
+    </tbody>
+  </table>
 
   <!-- 4.4 -->
   <h3>4.4 Levantamiento topográfico</h3>
@@ -364,7 +389,12 @@
   <div class="figura"><img src="img/escena_3D.jpg" alt="Escena local 3D de la Quebrada de Leiva" loading="lazy"></div>
 
   <h4>Escenario de precipitación</h4>
-  <p>Como referencia se consideró el temporal del 16 al 21 de julio de 2026, que registró cerca de 164,5 mm en la estación de Vicuña. Al no contar con registros horarios verificados, se definió un escenario exploratorio de 70 mm en cinco horas, con intensidades que aumentan hasta la tercera hora y luego disminuyen. Este escenario no reconstruye el evento histórico ni está asociado a un periodo de retorno.</p>
+  <p>Como referencia se consideró el temporal del 16 al 21 de julio de 2026, que registró 164,5 mm en la estación de Vicuña, con el 18 de julio como fecha de referencia. Al no contar con registros horarios verificados, se definió un escenario exploratorio de 70 mm en cinco horas, equivalente a una intensidad media de 14 mm/h, con intensidades que aumentan hasta la tercera hora y luego disminuyen. Este escenario no reconstruye el evento histórico ni está asociado a un periodo de retorno.</p>
+  <div class="datos">
+    <div class="dato"><p class="t">Evento de referencia</p><p class="v">164,5 mm</p><p class="s">16 al 21 de julio de 2026</p></div>
+    <div class="dato"><p class="t">Escenario simulado</p><p class="v">70 mm en 5 h</p><p class="s">42,55 % del evento</p></div>
+    <div class="dato"><p class="t">Intensidad máxima</p><p class="v">23 mm/h</p><p class="s">Tercera hora</p></div>
+  </div>
   <table style="max-width:520px">
     <thead><tr><th>Intervalo</th><th>Intensidad (mm/h)</th><th>Acumulado (mm)</th></tr></thead>
     <tbody>
@@ -378,7 +408,20 @@
 
   <h4>Configuración del modelo</h4>
   <p>La simulación se ejecutó con la herramienta Flood Simulation de ArcGIS Pro 3.4, en modo Rainfall, distribuyendo la precipitación en intervalos de una hora, con un tamaño de celda de 0,255 m y una evaporación de 0 mm/h. No se incorporaron rásteres de profundidad inicial del agua ni de infiltración.</p>
+  <p>Como resultado, la herramienta generó tres rásteres: profundidad del agua (Water Depth), altura absoluta del agua (Water Absolute Height) y velocidad del flujo (Water Velocity), a partir de los cuales se extrajeron los valores de cada sector analizado.</p>
   <div class="figura"><img src="img/simulacion_escorrentia.jpg" alt="Simulación de escorrentía superficial" loading="lazy"></div>
+
+  <!-- 4.8 -->
+  <h3>4.8 Modelamiento de la reconstrucción digital del muro de gaviones</h3>
+  <h4>Procesamiento en Autodesk Civil 3D</h4>
+  <p>A partir del levantamiento GNSS RTK y del modelo digital de elevación obtenido mediante fotogrametría, se realizó el modelamiento tridimensional del muro de gaviones en Autodesk Civil 3D, considerando la geometría de los sectores que permanecen en pie, la altura y el desplazamiento entre escalones y el ancho de la corona, lo que permitió reconstruir digitalmente los tramos afectados por el derrumbe.</p>
+  <p>Posteriormente, el muro reconstruido se incorporó mediante líneas de rotura a la superficie TIN del terreno, lo que permitió visualizar su geometría y su relación con la topografía del cauce. El modelo generado tiene un carácter referencial y no constituye un diseño de reparación.</p>
+  <div class="datos">
+    <div class="dato"><p class="t">Ingreso de datos</p><p class="v">Puntos GNSS RTK</p></div>
+    <div class="dato"><p class="t">Modelado</p><p class="v">Geometría escalonada</p></div>
+    <div class="dato"><p class="t">Integración a superficie</p><p class="v">Líneas de rotura</p></div>
+  </div>
+  <div class="figura"><img src="img/modelo3d_muro.jpg" alt="Comparación entre la condición actual y la reconstrucción del muro de gaviones" loading="lazy"></div>
 </section>
 
 <hr class="separador">
@@ -454,8 +497,50 @@
   <div class="figura"><img src="img/cartografia_pendientes.jpg" alt="Cartografía de pendientes" loading="lazy"></div>
 
   <!-- 5.6 -->
-  <h3>5.6 Simulación de escorrentía superficial</h3>
+  <h3>5.6 Análisis multitemporal del índice NDVI</h3>
+  <p>A partir de las imágenes Sentinel-2 seleccionadas, se realizó el cálculo y la clasificación del índice espectral NDVI, considerando para el periodo 2026 las imágenes del 11 de julio y 20 de agosto, con una resolución espacial de 20 m. Este análisis permitió identificar y cuantificar las variaciones de la cobertura vegetal antes y después del evento de precipitaciones, contribuyendo a comprender los cambios superficiales del territorio asociados a estos eventos.</p>
+  <h4>Resultados del periodo 2026</h4>
+  <div class="datos">
+    <div class="dato"><p class="t">Vegetación densa</p><p class="v">+100,35 ha</p><p class="s">Aumento de superficie</p></div>
+    <div class="dato"><p class="t">Suelo desnudo</p><p class="v">−304,89 ha</p><p class="s">Disminución de superficie</p></div>
+  </div>
+  <p>Los resultados evidencian un aumento de las superficies clasificadas como vegetación densa y una disminución de las superficies de suelo desnudo, variaciones que podrían estar asociadas a la respuesta de la cobertura vegetal frente a las precipitaciones y a los cambios en el comportamiento espectral de las superficies del terreno.</p>
+  <div class="figura"><img src="img/ndvi_2026.jpg" alt="Cartografía del análisis multitemporal del NDVI 2026" loading="lazy"></div>
+
+  <!-- 5.7 -->
+  <h3>5.7 Análisis multitemporal del índice NDWI</h3>
+  <p>Mediante el cálculo y la clasificación del índice espectral NDWI se identificaron y cuantificaron las variaciones de la humedad superficial y la presencia de cuerpos de agua antes y después del evento de precipitaciones, contribuyendo a comprender la respuesta del territorio y del cauce de la Quebrada de Leiva frente a estos eventos.</p>
+  <h4>Resultados del periodo 2026</h4>
+  <div class="datos">
+    <div class="dato"><p class="t">Áreas húmedas</p><p class="v">+15,85 ha</p><p class="s">Aumento de superficie</p></div>
+    <div class="dato"><p class="t">Cuerpos de agua</p><p class="v">+25,89 ha</p><p class="s">Aumento de superficie</p></div>
+  </div>
+  <p>El aumento de las superficies clasificadas como áreas húmedas y cuerpos de agua refleja cambios en las condiciones superficiales del territorio posteriores a las precipitaciones, asociados posiblemente a la permanencia de humedad en el terreno, la concentración de escurrimientos y la acumulación de agua, lo que permite reconocer la respuesta del territorio frente al evento de activación de la quebrada.</p>
+  <p>Si bien las categorías de sequía y sequía moderada concentran la mayor parte de la superficie en la fecha posterior, su predominio podría estar relacionado con procesos de infiltración y evaporación durante los cinco días posteriores al evento, además de una posible similitud en la respuesta espectral de las superficies húmedas y secas, lo que puede generar confusiones en la clasificación. Por lo tanto, este resultado no representa necesariamente una expansión real de las condiciones de sequía en el territorio.</p>
+  <div class="figura"><img src="img/ndwi_2026.jpg" alt="Cartografía del análisis multitemporal del NDWI 2026" loading="lazy"></div>
+
+  <!-- 5.8 -->
+  <h3>5.8 Simulación de escorrentía superficial</h3>
   <p>La simulación muestra que el agua sigue principalmente la forma del cauce y se concentra en las zonas más bajas del terreno. A partir de su interpretación se reconocieron tres sectores de interés, donde el escurrimiento se acerca a viviendas, calles u obras de protección, o donde el agua tiende a expandirse.</p>
+
+  <h4>Resultados por sector</h4>
+  <p>La profundidad del agua aumenta desde el sector de los muros de gaviones hacia la confluencia con el río Elqui, donde se registra la mayor profundidad, la mayor velocidad máxima y la mayor superficie con presencia de agua. El tramo central presenta la velocidad media más alta del área analizada.</p>
+  <table style="max-width:900px;font-size:15px">
+    <thead><tr><th>Indicador</th><th>Muros de gaviones</th><th>Tramo central</th><th>Confluencia con el río Elqui</th></tr></thead>
+    <tbody>
+      <tr><td>Profundidad máxima (m)</td><td>0,25</td><td>0,45</td><td>0,65</td></tr>
+      <tr><td>Profundidad media (m)</td><td>0,12</td><td>0,23</td><td>0,38</td></tr>
+      <tr><td>Velocidad máxima (m/s)</td><td>0,85</td><td>1,10</td><td>1,20</td></tr>
+      <tr><td>Velocidad media (m/s)</td><td>0,40</td><td>0,62</td><td>0,55</td></tr>
+      <tr><td>Superficie con agua (ha)</td><td>0,85</td><td>1,45</td><td>2,20</td></tr>
+    </tbody>
+  </table>
+  <div class="datos">
+    <div class="dato"><p class="t">Superficie con agua</p><p class="v">4,50 ha</p><p class="s">Total de los tres sectores</p></div>
+    <div class="dato"><p class="t">Profundidad máxima</p><p class="v">0,65 m</p><p class="s">Confluencia con el río Elqui</p></div>
+    <div class="dato"><p class="t">Velocidad máxima</p><p class="v">1,20 m/s</p><p class="s">Confluencia con el río Elqui</p></div>
+    <div class="dato"><p class="t">Aporte de lluvia</p><p class="v">70 L/m²</p><p class="s">Durante las cinco horas</p></div>
+  </div>
 
   <h4>Sector 1 · Calingasta y calles próximas al cauce</h4>
   <p>El agua que desciende desde los sectores más altos puede alcanzar las calles de Calingasta y desplazarse siguiendo su inclinación, generando escurrimiento fuera del cauce natural. Esto puede concentrar agua en sectores bajos de las calles e intersecciones, lo que expone la infraestructura vial y los espacios habitados.</p>
@@ -469,38 +554,132 @@
   <p>En el tramo inferior se observa la mayor extensión del agua, sobre todo cerca de la confluencia con el río Elqui. Durante lluvias intensas, la coincidencia de aportes de la quebrada y del río podría favorecer la expansión del agua en este sector.</p>
   <p class="pequeno">La simulación no permite determinar por sí sola la influencia del nivel del río Elqui sobre el comportamiento de la quebrada.</p>
   <div class="figura"><img src="img/sim_sector3.jpg" alt="Sector 3, confluencia con el río Elqui" loading="lazy"></div>
-  <div class="centro">
-    <a class="boton" href="ENLACE_DEL_VIDEO" target="_blank" rel="noopener">▶ Ver animación de la simulación</a>
-  </div>
 
-  <!-- 5.7 -->
-  <h3>5.7 Análisis multitemporal NDVI y NDWI</h3>
-  <p>Las cartografías comparan, para cada evento, la imagen anterior y la posterior a las precipitaciones. El NDVI muestra los cambios en la cobertura vegetal y el NDWI los cambios en la humedad superficial y en los cuerpos de agua del entorno de la quebrada.</p>
-
-  <h4>Periodo 2017</h4>
-  <p>Tras el sistema frontal de mayo, el suelo desnudo siguió predominando y la vegetación escasa disminuyó en 17,11 ha, posiblemente porque la imagen posterior se tomó solo seis días después del evento. En cambio, el NDWI mostró una disminución de 107,94 ha en las superficies secas y los cuerpos de agua prácticamente se duplicaron, lo que refleja el aumento de humedad tras las precipitaciones.</p>
-  <div class="figura"><img src="img/ndvi_2017.jpg" alt="Análisis multitemporal NDVI 2017" loading="lazy"></div>
-  <div class="figura"><img src="img/ndwi_2017.jpg" alt="Análisis multitemporal NDWI 2017" loading="lazy"></div>
-
-  <h4>Periodo 2022</h4>
-  <p>El NDVI registró una disminución de 47,53 ha en la superficie con vegetación, equivalente al 16,32 % de la vegetación inicial. El NDWI se mantuvo relativamente estable, con una leve tendencia hacia condiciones más secas y una reducción de los cuerpos de agua, lo que indica que este evento generó un menor aporte de humedad en el entorno.</p>
-  <div class="figura"><img src="img/ndvi_2022.jpg" alt="Análisis multitemporal NDVI 2022" loading="lazy"></div>
-  <div class="figura"><img src="img/ndwi_2022.jpg" alt="Análisis multitemporal NDWI 2022" loading="lazy"></div>
-
-  <h4>Periodo 2024</h4>
-  <p>Tras el sistema frontal de junio, la superficie con vegetación aumentó en 41,01 ha, destacando la vegetación densa con un incremento del 32,91 %. Las superficies potencialmente húmedas crecieron un 72,34 %, en concordancia con los cerca de 80 mm registrados en Vicuña, ya que la imagen posterior se tomó solo dos días después del evento.</p>
-  <div class="figura"><img src="img/ndvi_2024.jpg" alt="Análisis multitemporal NDVI 2024" loading="lazy"></div>
-  <div class="figura"><img src="img/ndwi_2024.jpg" alt="Análisis multitemporal NDWI 2024" loading="lazy"></div>
-
-  <h4>Periodo 2026</h4>
-  <p>Es el periodo con los cambios más marcados. Tras las intensas precipitaciones de julio y agosto, el suelo desnudo se redujo a la mitad y la vegetación escasa pasó a ser la cobertura predominante. Los cuerpos de agua aumentaron casi cinco veces, debido a la nueva activación de la quebrada el 15 de agosto, cinco días antes de la imagen posterior.</p>
+  <h4>Integración con el catastro de los muros</h4>
+  <p>Al cruzar la simulación con el catastro realizado en ArcGIS Survey123, los puntos críticos con mayor deterioro coinciden con sectores próximos a las trayectorias de escurrimiento. Esta relación permite identificar las estructuras que requieren una evaluación más detallada, especialmente las cercanas al cauce principal o a sectores de mayor concentración del agua.</p>
   <div class="datos">
-    <div class="dato"><p class="t">Suelo desnudo</p><p class="v">− 51,38 %</p></div>
-    <div class="dato"><p class="t">Vegetación</p><p class="v">+ 143,56 %</p></div>
-    <div class="dato"><p class="t">Cuerpos de agua</p><p class="v">+ 384,12 %</p></div>
+    <div class="dato"><p class="t">Deformaciones</p><p class="v">66,67 %</p><p class="s">de los registros</p></div>
+    <div class="dato"><p class="t">Vegetación o basura</p><p class="v">50,00 %</p><p class="s">de los registros</p></div>
+    <div class="dato"><p class="t">Impacto de sedimentos</p><p class="v">38,89 %</p><p class="s">de los registros</p></div>
+    <div class="dato"><p class="t">Severidad severa</p><p class="v">66,67 %</p><p class="s">de los puntos críticos</p></div>
   </div>
-  <div class="figura"><img src="img/ndvi_2026.jpg" alt="Análisis multitemporal NDVI 2026" loading="lazy"></div>
-  <div class="figura"><img src="img/ndwi_2026.jpg" alt="Análisis multitemporal NDWI 2026" loading="lazy"></div>
+  <div class="nota">
+    <h5>Alcance de la simulación</h5>
+    <p>Al no contar con registros horarios de precipitación ni con mediciones en terreno para calibrar el modelo, los resultados corresponden a una aproximación del comportamiento del agua y no a una predicción definitiva de inundación. Por ello, no se asignan categorías de riesgo a los sectores, y su uso en el diseño de obras de defensa fluvial requiere estudios hidrológicos, hidráulicos y estructurales específicos.</p>
+  </div>
+
+  <h4>5.8.1 Representación tridimensional de la simulación de escorrentía superficial</h4>
+  <p>El siguiente video presenta la representación tridimensional de la simulación de escorrentía superficial, que permite visualizar el desplazamiento del agua a través del cauce, su concentración en los sectores de menor elevación y su interacción con la configuración topográfica de la Quebrada de Leiva.</p>
+  <div class="video"><iframe src="https://www.youtube.com/embed/XfXloCixPjA" title="Simulación preliminar de escorrentía superficial – Quebrada de Leiva" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+
+
+  <!-- 5.9 -->
+  <h3>5.9 Reconstrucción digital del muro de gaviones</h3>
+  <p>A partir de la información topográfica obtenida en terreno, se desarrolló un modelo tridimensional de reconstrucción del muro de gaviones mediante Civil 3D, con la finalidad de representar su geometría en condiciones óptimas y comparar la situación actual del muro con su reconstrucción conceptual, especialmente en el sector afectado por el derrumbe.</p>
+  <h4>Caracterización del tramo analizado</h4>
+  <div class="datos">
+    <div class="dato"><p class="t">Secciones transversales</p><p class="v">20</p><p class="s">Separación cada 10 m</p></div>
+    <div class="dato"><p class="t">Longitud del tramo</p><p class="v">190 m</p><p class="s">Tramo del muro analizado</p></div>
+  </div>
+  <h4>Secciones transversales del muro</h4>
+  <p>Las secciones transversales comprendidas entre las progresivas 0+000 y 0+190 del plano del muro corresponden al tramo ubicado entre las progresivas 0+430 y 0+620 del alineamiento de la quebrada, lo que permite caracterizar la geometría del muro y su relación con las condiciones topográficas del cauce.</p>
+  <div class="figura"><img src="img/secciones_muro_reconstruccion.jpg" alt="Cartografía de secciones transversales del muro de gaviones" loading="lazy"></div>
+  <h4>Comparación del sector afectado por el derrumbe</h4>
+  <p>El sector afectado por el derrumbe se identifica en las progresivas 0+450 y 0+460 del alineamiento de la quebrada, correspondientes a las secciones 0+020 y 0+030 del plano del muro, donde se registra una pérdida de hasta 1,9 m de altura respecto de la geometría representada en el modelo de reconstrucción.</p>
+  <div class="datos">
+    <div class="dato"><p class="t">Sector del derrumbe</p><p class="v">0+450 y 0+460</p><p class="s">Progresivas de la quebrada</p></div>
+    <div class="dato"><p class="t">Pérdida de altura</p><p class="v">Hasta 1,9 m</p><p class="s">Sector afectado por el derrumbe</p></div>
+  </div>
+  <p>La comparación entre las secciones de la situación actual y las del modelo de reconstrucción permite visualizar las diferencias geométricas del muro, identificar la magnitud de la pérdida de altura y representar la continuidad de su configuración escalonada en el sector afectado.</p>
+  <div class="nota">
+    <h5>Alcance de la reconstrucción</h5>
+    <p>La reconstrucción del muro de gaviones tiene un carácter conceptual y referencial, orientado a la visualización de su geometría y a la generación de antecedentes topográficos para futuros estudios. Su ejecución requiere estudios hidráulicos, geotécnicos y estructurales, además del diseño y la validación por parte de profesionales especialistas.</p>
+  </div>
+  <div class="figura"><img src="img/comparacion_seccion_0020.jpg" alt="Comparación de la sección transversal 0+020" loading="lazy"></div>
+</section>
+
+<hr class="separador">
+
+<!-- 06 DIAGNÓSTICO INTEGRADO -->
+<section class="seccion" id="diagnostico">
+  <p class="etiqueta">06 · Diagnóstico integrado</p>
+  <h2>Diagnóstico integrado del proyecto</h2>
+  <p class="grande">La integración de los resultados geodésicos, fotogramétricos, topográficos, catastrales, de teledetección y de modelamiento permitió caracterizar las condiciones actuales de la Quebrada de Leiva, identificando la relación entre la configuración del terreno, el comportamiento del escurrimiento, el transporte de sedimentos y las afectaciones presentes en la infraestructura.</p>
+  <p class="grande">A partir de estos antecedentes, la quebrada se interpreta como un sistema conformado por tres zonas relacionadas entre sí, cuyo funcionamiento permite comprender el deterioro del muro de gaviones y la acumulación de materiales en el sector de la Ruta 41-CH y la confluencia con el río Elqui.</p>
+
+  <!-- 6.1 -->
+  <h3>6.1 Funcionamiento territorial de la quebrada</h3>
+  <div class="datos">
+    <div class="zona" style="border-top-color:#5B7A8C">
+      <h5>Zona de aporte</h5>
+      <p class="t">Laderas</p>
+      <p class="v">&gt; 30 %</p>
+      <p class="s">Pendiente</p>
+      <hr>
+      <p class="i">Baja cobertura vegetal</p><p class="i">Erosión de laderas</p><p class="i">Aporte de sedimentos</p>
+    </div>
+    <div class="zona" style="border-top-color:#8A9E8C">
+      <h5>Zona de transporte</h5>
+      <p class="t">Tramos 1 a 3</p>
+      <p class="v">5,2 – 5,9 %</p>
+      <p class="s">Pendiente</p>
+      <hr>
+      <p class="i">Mayor energía del flujo</p><p class="i">Arrastre de sedimentos</p><p class="i">Deterioro del muro</p>
+    </div>
+    <div class="zona" style="border-top-color:#5B7A8C">
+      <h5>Zona de depósito</h5>
+      <p class="t">Tramo 4 y confluencia</p>
+      <p class="v">2,8 %</p>
+      <p class="s">Pendiente</p>
+      <hr>
+      <p class="i">Disminución de energía</p><p class="i">Acumulación de material</p><p class="i">Ruta 41-CH y río Elqui</p>
+    </div>
+  </div>
+  <p>La relación entre estas tres zonas permite comprender que el deterioro del muro de gaviones y la acumulación de sedimentos en el tramo final no corresponden a problemáticas aisladas, sino a procesos vinculados con las características topográficas y territoriales de la quebrada.</p>
+
+  <!-- 6.2 -->
+  <h3>6.2 Principales hallazgos del diagnóstico</h3>
+  <div class="datos">
+    <div class="dato"><p class="t">Taludes pronunciados</p><p class="v">25,4 %</p><p class="s">Superficie con pendientes superiores al 30 %</p></div>
+    <div class="dato"><p class="t">Estado de la infraestructura</p><p class="v">94,44 %</p><p class="s">Puntos críticos con afectaciones moderadas o severas</p></div>
+    <div class="dato"><p class="t">Concentración de agua</p><p class="v">2,20 ha</p><p class="s">Superficie inundada en la confluencia según la simulación</p></div>
+  </div>
+  <h4>Estado del muro de gaviones</h4>
+  <p>El muro de gaviones constituye la única estructura de protección existente en el área de estudio y se encuentra emplazado en un tramo con una pendiente de 5,3 %. Los daños registrados en su base, las deformaciones y la pérdida de hasta 1,90 m de altura en el sector del derrumbe evidencian su deterioro y la necesidad de evaluar técnicamente su reparación.</p>
+  <div class="nota">
+    <h5>Acumulación de sedimentos frente al muro</h5>
+    <p>La integración del levantamiento GNSS RTK y el modelo digital de terreno permitió identificar que el contacto visible entre el muro sur y el terreno se encuentra aproximadamente 3 m por debajo de su coronamiento, lo que evidencia que parte de los escalones inferiores permanece cubierta por sedimentos. Este hallazgo permite reconocer la incidencia de la acumulación de materiales sobre la configuración actual del cauce y la representación topográfica de la estructura.</p>
+  </div>
+
+  <!-- 6.3 -->
+  <h3>6.3 Sectores prioritarios y acciones recomendadas</h3>
+  <p>La integración de los resultados permitió identificar cinco sectores prioritarios, considerando el estado de la infraestructura, las condiciones topográficas, la exposición al escurrimiento y los antecedentes de acumulación y transporte de sedimentos.</p>
+  <table style="max-width:940px">
+    <thead><tr><th style="width:10%">Prioridad</th><th style="width:25%">Sector</th><th style="width:30%">Condición identificada</th><th style="width:35%">Acción recomendada</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Muro de gaviones</td><td>Deterioro y colapso parcial</td><td>Evaluación técnica y diseño de reparación</td></tr>
+      <tr><td>2</td><td>Cauce aguas abajo de 0+620</td><td>Ausencia de obras de protección</td><td>Evaluación de medidas de protección de las riberas</td></tr>
+      <tr><td>3</td><td>Cruce Ruta 41-CH</td><td>Acumulación de sedimentos</td><td>Evaluación de medidas de protección y mantenimiento</td></tr>
+      <tr><td>4</td><td>Confluencia con el río Elqui</td><td>Concentración de agua y sedimentos</td><td>Monitoreo de las condiciones del cauce</td></tr>
+      <tr><td>5</td><td>Laderas de elevada pendiente</td><td>Potencial aporte de sedimentos</td><td>Seguimiento de los procesos erosivos</td></tr>
+    </tbody>
+  </table>
+  <p class="tabla-pie">Fuente: elaboración propia a partir del diagnóstico integrado del proyecto.</p>
+
+  <!-- 6.4 -->
+  <h3>6.4 Recomendaciones para la Municipalidad de Vicuña</h3>
+  <ul>
+    <li>Evaluación y diseño de reparación del muro de gaviones por profesionales especialistas, priorizando el sector comprendido entre las progresivas 0+450 y 0+460.</li>
+    <li>Mantenimiento de las estructuras existentes, considerando que el 50 % de los puntos críticos presenta acumulación de vegetación o residuos.</li>
+    <li>Evaluación de posibles medidas de protección aguas abajo de la progresiva 0+620 y en el sector del cruce con la Ruta 41-CH.</li>
+    <li>Actualización de los levantamientos topográficos después de eventos relevantes de precipitación, para monitorear la evolución del cauce y el deterioro de la infraestructura.</li>
+  </ul>
+  <div class="nota">
+    <h5>Síntesis del diagnóstico</h5>
+    <p>Mientras se mantengan las condiciones de aporte de sedimentos desde las laderas y la configuración topográfica del cauce, nuevos eventos de precipitaciones intensas podrían reactivar los procesos de transporte y acumulación de materiales, incrementando el deterioro del muro de gaviones y las afectaciones en el sector de la Ruta 41-CH.</p>
+    <p>Los productos desarrollados constituyen una línea base técnica actualizada para la Municipalidad de Vicuña, que facilita la priorización de intervenciones, la planificación de futuros estudios y el seguimiento de las condiciones territoriales de la Quebrada de Leiva.</p>
+  </div>
+  <p class="pequeno">Los resultados de la simulación de escorrentía corresponden a un escenario exploratorio de 70 mm de precipitación durante cinco horas. Las acciones recomendadas requieren estudios técnicos específicos y la evaluación de profesionales especialistas antes de su ejecución.</p>
 </section>
 
 <footer>
